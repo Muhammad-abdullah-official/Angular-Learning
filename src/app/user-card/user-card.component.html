@@ -1,0 +1,17 @@
+<div
+  class="user-card"
+  [ngClass]="{
+    active: active,
+    inactive: !active,
+  }"
+>
+  <h3>{{ name }}</h3>
+
+  @if (active) {
+    <p>Active</p>
+  } @else {
+    <p>Inactive</p>
+  }
+
+  <button (click)="selectUser()">Select</button>
+</div>

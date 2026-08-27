@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
