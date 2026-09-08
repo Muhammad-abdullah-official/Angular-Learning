@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { UserService } from '../services/user.service';
 import { FormsModule } from '@angular/forms';
 import { UserCardComponent } from '../user-card/user-card.component';
 
@@ -9,18 +10,15 @@ import { UserCardComponent } from '../user-card/user-card.component';
   styleUrl: './user-list.component.css',
 })
 export class UserListComponent {
-  users = [
-    { id: 1, name: 'Ali', active: true },
-    { id: 2, name: 'Ahmed', active: false },
-    { id: 3, name: 'Abdullah', active: true },
-  ];
-
   searchText = '';
   selectedUser = '';
 
   onUserSelected(name: string) {
     this.selectedUser = name;
   }
+
+  private userService = inject(UserService);
+  users = this.userService.getUsers();
 
   get filteredUsers() {
     return this.users.filter((user) =>
